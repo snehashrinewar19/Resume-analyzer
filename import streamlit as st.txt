@@ -1,0 +1,37 @@
+import streamlit as st
+from utils import extract_text
+from skills import DATA_ANALYST_SKILLS
+from utils import extract_text
+
+def match_skills(text, skills):
+    found = []
+    missing = []
+
+    for skill in skills:
+        if skill in text:
+            found.append(skill)
+        else:
+            missing.append(skill)
+
+    score = int((len(found) / len(skills)) * 100)
+    return found, missing, score
+
+
+st.title("📄 Resume Analyzer")
+
+uploaded_file = st.file_uploader("Upload your resume (PDF)", type=["pdf"])
+
+if uploaded_file:
+    text = extract_text(uploaded_file)
+
+    found, missing, score = match_skills(text, DATA_ANALYST_SKILLS)
+
+    st.subheader("📊 Analysis Result")
+    st.write("✅ Skills Found:", found)
+    st.write("❌ Missing Skills:", missing)
+    st.write("📈 Resume Score:", score, "%")
+
+    if score > 70:
+        st.success("Good Resume 👍")
+    else:
+        st.warning("Improve your resume by adding missing skills!")
